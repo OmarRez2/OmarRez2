@@ -15,7 +15,7 @@
 I'm a **Data Analyst and BI Developer in Cairo**. I take messy operational data (sales, finance, operations, marketing), model it in **SQL Server** and **Power BI**, and check every figure against its source. Then I present the result in a way a decision-maker can act on. Lately I have been building analytics *products*: interactive tools that explain their own assumptions.
 
 - **Now:** Marketing Data Analyst at Al Farouk Educational Services, and Data Analysis Instructor at eYouth.
-- **Graduation project:** team lead of the DEPI WWI Supply Chain Intelligence project (six members).
+- **Graduation project:** led the six-person DEPI team behind Wide World Importers | Supply Chain Analytics.
 - **Learning next:** dbt, a cloud warehouse, and orchestration, to grow from analyst toward analytics engineering.
 
 <picture>
@@ -23,7 +23,17 @@ I'm a **Data Analyst and BI Developer in Cairo**. I take messy operational data 
   <img src="assets/meridian/divider-dark.svg" width="100%" alt="" />
 </picture>
 
-## Flagship: Meridian
+## Flagship: Wide World Importers | Supply Chain Analytics
+
+**DEPI Graduation Project · Team Lead**
+
+I led the six-person team, built a Python cleaning workflow for the source CSVs, and integrated the team's SQL Server warehouse with the Power BI report. The warehouse follows a **Medallion Architecture** (Bronze → Silver → Gold). We validated **71 DAX measures across three filter contexts** in the eight-page report.
+
+**What we found.** The warehouse picked **96.13%** of ordered units, yet **360,276 units** went unpicked. Ranking the gaps by units gives the warehouse a different priority list from ranking them by order value.
+
+[Project repository](https://github.com/OmarRez2/wide-world-importers-supply-chain-analytics) · [Portfolio case study](https://omarrez2.github.io/projects/meridian-supply-chain-intelligence) · [Meridian live demo](https://omarrez2.github.io/meridian-intelligence/)
+
+### Meridian: the interactive web demo
 
 <a href="https://omarrez2.github.io/meridian-intelligence/">
 <picture>
@@ -32,7 +42,7 @@ I'm a **Data Analyst and BI Developer in Cairo**. I take messy operational data 
 </picture>
 </a>
 
-**The business problem.** A wholesaler's sales, purchasing and inventory records didn't agree. Meridian reconciles 41 months of Wide World Importers data, with 663 customers and 227 stock items, into one model. Its totals match the team's SQL benchmarks exactly. It then lets a manager explore the data:
+**From report to web.** I built Meridian to let visitors explore 41 months of the same sample data in a browser. The site checks its totals against the team's SQL benchmarks and lets visitors compare trends and test decisions:
 
 - **Analytics Lab.** Every statement is labelled *finding*, *calculation*, *hypothesis* or *recommendation*, and recomputed from the data at render time.
 - **Decision Simulator.** Price, volume, supplier-shock and stock-cover scenarios. Each one shows a profit bridge whose steps add up exactly, a break-even point, sensitivity, and an A/B comparison. Results are presented as scenario arithmetic, not forecasts.
