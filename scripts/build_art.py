@@ -361,12 +361,12 @@ def mark(art, name, x, y, size):
 def buttons():
     for name, label, icon in (("work", "Explore my work", None), ("cv", "Download CV", None), ("linkedin", "LinkedIn", "linkedin"), ("email", "Email me", "email"), ("kaggle", "Kaggle", "kaggle")):
         main, lead = name == "work", 26 if icon else 0
-        width = round(face("strong").width(label, 16) + 40 + lead)
+        width = round(face("strong").width(label, 16) + 34 + lead)
         art = Art(width, 44, label, panel=False)
         art.add(f'<rect x=".75" y=".75" width="{width - 1.5}" height="42.5" rx="7" fill="{ACCENT if main else RAISED}" stroke="{ACCENT if main else LINE}" stroke-width="1.5"/>')
         if icon:
-            mark(art, icon, 20, 14, 16)
-        art.text(20 + lead, 27.5, label, "strong", 16, INK if main else TEXT)
+            mark(art, icon, 17, 14, 16)
+        art.text(17 + lead, 27.5, label, "strong", 16, INK if main else TEXT)
         art.save(f"buttons/{name}")
 
 

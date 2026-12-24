@@ -83,32 +83,32 @@ These are public sample datasets. The findings describe the data, not results at
 <table>
   <tr><th colspan="2" align="left">Tool</th><th align="left">See it in</th></tr>
   <tr>
-    <td><img src="assets/icons/power-bi.svg" width="32" alt=""></td>
+    <td width="60"><img src="assets/icons/power-bi.svg" width="32" alt=""></td>
     <td><b>Power BI</b><br>DAX, Power Query, data modelling</td>
     <td><a href="https://github.com/OmarRez2/Power-BI-Finance-Analysis">FinSight</a>: 22 measures and year-on-year comparisons. <a href="https://github.com/OmarRez2/Uber">Uber</a>: report and model as text in Git</td>
   </tr>
   <tr>
-    <td><img src="assets/icons/sql-server.svg" width="32" alt=""></td>
+    <td width="60"><img src="assets/icons/sql-server.svg" width="32" alt=""></td>
     <td><b>SQL Server</b><br>T-SQL, KPI views, quality checks</td>
     <td><a href="https://github.com/OmarRez2/Uber">Uber</a>: 17 queries on 103,728 trips. <a href="https://github.com/OmarRez2/Bank-Loan">Bank Loan</a>: charge-offs by grade</td>
   </tr>
   <tr>
-    <td><img src="assets/icons/python.svg" width="32" alt=""></td>
+    <td width="60"><img src="assets/icons/python.svg" width="32" alt=""></td>
     <td><b>Python</b><br>pandas, Jupyter</td>
     <td><a href="https://github.com/OmarRez2/Power-BI-Finance-Analysis">FinSight</a>: 50,069 raw rows cleaned, every decision recorded</td>
   </tr>
   <tr>
-    <td><img src="assets/icons/excel.svg" width="32" alt=""></td>
-    <td><b>Excel</b><br>Cleaning and checking</td>
-    <td><a href="https://github.com/OmarRez2/Sales-Intelligence-Hub">Sales Intelligence Hub</a> and <a href="https://github.com/OmarRez2/Pizza-Sales-Project">Pizza Sales</a></td>
+    <td width="60"><img src="assets/icons/excel.svg" width="32" alt=""></td>
+    <td><b>Excel</b><br>Exploring and summarising data</td>
+    <td><a href="https://github.com/OmarRez2/Sales-Intelligence-Hub">Sales Intelligence Hub</a>: a six-sheet sales summary</td>
   </tr>
   <tr>
-    <td><img src="assets/icons/typescript.svg" width="32" alt=""></td>
+    <td width="60"><img src="assets/icons/typescript.svg" width="32" alt=""></td>
     <td><b>TypeScript, D3</b><br>With AI pair programming</td>
     <td><a href="https://github.com/OmarRez2/meridian-intelligence">Meridian</a>: a bilingual web app with a scenario simulator</td>
   </tr>
   <tr>
-    <td><img src="assets/icons/github.svg" width="32" alt=""></td>
+    <td width="60"><img src="assets/icons/github.svg" width="32" alt=""></td>
     <td><b>Git, GitHub Actions</b><br>Tests before every deployment</td>
     <td><a href="https://github.com/OmarRez2/meridian-intelligence/actions">Meridian's workflow</a></td>
   </tr>
