@@ -21,7 +21,7 @@ I start with a business question, check the source data, and build the SQL queri
 
 **Now:** Marketing Data Analyst at Al Farouk Educational Services and Data Analysis Instructor at eYouth. Open to work in Egypt and remotely.
 
-**On this page:** [Flagship project](#wide-world-importers-where-money-is-lost) · [More findings](#more-findings) · [Skills](#skills-and-where-to-check-them) · [Teaching](#teaching) · [Experience](#experience-and-education)
+**On this page:** [Flagship project](#user-content-wide-world-importers-where-money-is-lost) · [More findings](#user-content-more-findings) · [Skills](#user-content-skills-and-where-to-check-them) · [Teaching](#user-content-teaching) · [Experience](#user-content-experience-and-education)
 
 ## Wide World Importers: where money is lost
 

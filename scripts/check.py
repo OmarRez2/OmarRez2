@@ -21,6 +21,9 @@ def main():
     for target in {a or b for a, b in links}:
         if not re.match(r"https?:|mailto:|#", target) and target not in tracked:
             problems.append(f"README links to a file that is not in the repository: {target}")
+    # A profile page only follows section links that use GitHub's full id
+    sections = {"#user-content-" + re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in re.findall(r"(?m)^#+ (.+)$", readme)}
+    problems += [f"This section link does not work on the profile page: {target}" for target in {a or b for a, b in links} if target.startswith("#") and target not in sections]
     for tag in re.findall(r"<img[^>]*>", readme):
         if 'alt="' not in tag:
             problems.append(f"Image without alternative text: {tag[:80]}")
