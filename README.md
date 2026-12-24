@@ -1,141 +1,147 @@
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/meridian/hero-light.svg" />
-  <img src="assets/meridian/hero-dark.svg" width="100%" alt="Omar Rezk: Data Analyst and BI Developer. I turn raw operational data into models, dashboards and decision tools people can trust." />
-</picture>
-
-<p align="center">
-  <a href="https://omarrez2.github.io/meridian-intelligence/"><strong>Meridian (live)</strong></a> ·
-  <a href="https://omarrez2.github.io/"><strong>Portfolio</strong></a> ·
-  <a href="https://www.linkedin.com/in/omar-rezk-70868b211/">LinkedIn</a> ·
-  <a href="https://www.kaggle.com/omarrezk">Kaggle</a> ·
-  <a href="https://omarrez2.github.io/documents/Omar-Mahmoud-Sophy-Rezk-CV.pdf">CV</a> ·
-  <a href="mailto:orezk337@gmail.com">Email</a>
+<p>
+  <a href="https://omarrez2.github.io/">
+    <picture>
+      <source media="(max-width: 1011px) and (prefers-reduced-motion: reduce)" srcset="assets/hero-narrow-still.svg">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg">
+      <source media="(max-width: 1011px)" srcset="assets/hero-narrow.svg">
+      <img src="assets/hero.svg" width="100%" alt="Omar Rezk. Data Analyst, BI Analyst and Power BI Developer in Cairo. Data made clear. Decisions made better. The chart shows 41 months of net revenue at Wide World Importers, highest in July 2015 at $5.16M.">
+    </picture>
+  </a>
 </p>
 
-I'm a **Data Analyst and BI Developer in Cairo**. I take messy operational data (sales, finance, operations, marketing), model it in **SQL Server** and **Power BI**, and check every figure against its source. Then I present the result in a way a decision-maker can act on. Lately I have been building analytics *products*: interactive tools that explain their own assumptions.
+<p>
+  <a href="https://omarrez2.github.io/projects/"><img src="assets/buttons/work.svg" height="44" alt="Explore my work"></a>
+  <a href="https://omarrez2.github.io/documents/Omar-Mahmoud-Sophy-Rezk-CV.pdf"><img src="assets/buttons/cv.svg" height="44" alt="Download CV"></a>
+  <a href="https://www.linkedin.com/in/omar-rezk-70868b211/"><img src="assets/buttons/linkedin.svg" height="44" alt="LinkedIn"></a>
+  <a href="mailto:orezk337@gmail.com"><img src="assets/buttons/email.svg" height="44" alt="Email me"></a>
+  <a href="https://www.kaggle.com/omarrezk"><img src="assets/buttons/kaggle.svg" height="44" alt="Kaggle"></a>
+</p>
 
-- **Now:** Marketing Data Analyst at Al Farouk Educational Services, and Data Analysis Instructor at eYouth.
-- **Graduation project:** led the six-person DEPI team behind Wide World Importers | Supply Chain Analytics.
-- **Learning next:** dbt, a cloud warehouse, and orchestration, to grow from analyst toward analytics engineering.
+I start with a business question, check the source data, and build the SQL queries, model and report that answer it.
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/meridian/divider-light.svg" />
-  <img src="assets/meridian/divider-dark.svg" width="100%" alt="" />
-</picture>
+**Now:** Marketing Data Analyst at Al Farouk Educational Services and Data Analysis Instructor at eYouth. Open to work in Egypt and remotely.
 
-## Flagship: Wide World Importers | Supply Chain Analytics
+**On this page:** [Flagship project](#wide-world-importers-where-money-is-lost) · [More findings](#more-findings) · [Skills](#skills-and-where-to-check-them) · [Teaching](#teaching) · [Experience](#experience-and-education)
 
-**DEPI Graduation Project · Team Lead**
+## Wide World Importers: where money is lost
 
-I led the six-person team, built a Python cleaning workflow for the source CSVs, and integrated the team's SQL Server warehouse with the Power BI report. The warehouse follows a **Medallion Architecture** (Bronze → Silver → Gold). We validated **71 DAX measures across three filter contexts** in the eight-page report.
+<p>
+  <a href="https://omarrez2.github.io/projects/meridian-supply-chain-intelligence/">
+    <picture>
+      <source media="(max-width: 1011px)" srcset="assets/findings/wide-world-importers-card.svg">
+      <img src="assets/findings/wide-world-importers.svg" width="100%" alt="Four mask sizes cause 85.65% of recorded line losses. Gross loss by item: zombie mask XL $72,372, S $71,016, M $67,008, L $64,104, and the other 14 items together $45,994.">
+    </picture>
+  </a>
+</p>
 
-**What we found.** The warehouse picked **96.13%** of ordered units, yet **360,276 units** went unpicked. Ranking the gaps by units gives the warehouse a different priority list from ranking them by order value.
+Every sale of those four items lost $1 a unit. Our DEPI graduation project follows Microsoft's sample company from its source tables, through a SQL Server warehouse, to an eight-page Power BI report.
 
-[Project repository](https://github.com/OmarRez2/wide-world-importers-supply-chain-analytics) · [Portfolio case study](https://omarrez2.github.io/projects/meridian-supply-chain-intelligence) · [Meridian live demo](https://omarrez2.github.io/meridian-intelligence/)
+I led the team, wrote the Python cleaning workflow and brought the validation evidence together. I also connected the SQL Server warehouse to the Power BI report, both supplied by Ahmed Saleh Abdelzaher. [Everyone's contribution is credited here](https://github.com/OmarRez2/wide-world-importers-supply-chain-analytics#who-did-what).
 
-### Meridian: the interactive web demo
+<p>
+  <picture>
+    <source media="(max-width: 1011px)" srcset="assets/flow-narrow.svg">
+    <img src="assets/flow.svg" width="100%" alt="How the project data moves: 48 Bronze tables as received, 31 cleaned Silver tables, 18 Gold views for analysis, 71 DAX measures in the model and 8 Power BI pages. 213 of 213 measure comparisons matched the release baseline.">
+  </picture>
+</p>
 
-<a href="https://omarrez2.github.io/meridian-intelligence/">
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/meridian/meridian-light.svg" />
-  <img src="assets/meridian/meridian-dark.svg" width="100%" alt="Meridian, WWI Supply Chain Intelligence: a bilingual analytics experience with an Analytics Lab and a Decision Simulator, built on 41 months of reconciled records." />
-</picture>
-</a>
+The project has two separate results:
 
-**From report to web.** I built Meridian to let visitors explore 41 months of the same sample data in a browser. The site checks its totals against the team's SQL benchmarks and lets visitors compare trends and test decisions:
+<p>
+  <a href="https://omarrez2.github.io/projects/meridian-supply-chain-intelligence/#power-bi"><img src="assets/views/report.svg" width="420" alt="The Power BI report: eight pages from our team's project. Ahmed Saleh Abdelzaher supplied the report. Watch the walkthrough."></a>
+  <a href="https://omarrez2.github.io/meridian-intelligence/"><img src="assets/views/meridian.svg" width="420" alt="Meridian, the web app: my own website on the project's exported data, in English and Arabic. Open the live site."></a>
+</p>
 
-- **Analytics Lab.** Every statement is labelled *finding*, *calculation*, *hypothesis* or *recommendation*, and recomputed from the data at render time.
-- **Decision Simulator.** Price, volume, supplier-shock and stock-cover scenarios. Each one shows a profit bridge whose steps add up exactly, a break-even point, sensitivity, and an A/B comparison. Results are presented as scenario arithmetic, not forecasts.
-- **Built for real use.** English and Arabic (RTL), light and dark themes, keyboard support, zero axe-core violations, 81 automated data tests, and performance budgets.
+[Case study](https://omarrez2.github.io/projects/meridian-supply-chain-intelligence/) · [Project source](https://github.com/OmarRez2/wide-world-importers-supply-chain-analytics) · [Meridian source](https://github.com/OmarRez2/meridian-intelligence) · [Try a price change in Meridian](https://omarrez2.github.io/meridian-intelligence/#/simulator)
 
-[Live site](https://omarrez2.github.io/meridian-intelligence/) · [Decision Simulator](https://omarrez2.github.io/meridian-intelligence/#/simulator) · [Presentation Mode](https://omarrez2.github.io/meridian-intelligence/#/present) · [Source](https://github.com/OmarRez2/meridian-intelligence)<br />
-<sub>TypeScript · Three.js/GLSL · D3 · Python · SQL Server · Power BI · GitHub Actions</sub>
+## More findings
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/meridian/pipeline-light.svg" />
-  <img src="assets/meridian/pipeline-dark.svg" width="100%" alt="How I work: sources, clean and stage, model, validate, decide. Every number traceable from source to decision." />
-</picture>
+Each chart opens its case study.
 
-## BI case studies
+<p>
+  <a href="https://omarrez2.github.io/projects/finsight-finance-analysis/"><img src="assets/findings/finsight-card.svg" width="420" alt="FinSight: nearly one in five transactions is dated before its customer registered. 50,069 raw rows, 69 duplicates removed, 50,000 kept, 9,333 flagged (18.7%)."></a>
+  <a href="https://omarrez2.github.io/projects/uber-trips-analytics/"><img src="assets/findings/uber-card.svg" width="420" alt="Uber Trips: Sunday only leads because June had five. Per day, Wednesday is busiest. Average trips per day in June 2024: Monday 3,663, Tuesday 3,775, Wednesday 3,930, Thursday 2,793, Friday 2,315, Saturday 3,733, Sunday 3,833."></a>
+  <a href="https://omarrez2.github.io/projects/bank-loan-analysis/"><img src="assets/findings/bank-loan-card.svg" width="420" alt="Bank Loan: charge-offs climb from 5.7% of grade A loans to 31.3% of grade G. B 11.5%, C 16.0%, D 20.7%, E 24.8%, F 30.3%."></a>
+  <a href="https://omarrez2.github.io/projects/sales-intelligence-hub/"><img src="assets/findings/sales-card.svg" width="420" alt="Sales Hub: the South, the smallest region, keeps the best margin, 38.5%. West $341K at 34.5%, Central $308K at 33.8%, East $286K at 35.3%, South $181K at 38.5%."></a>
+</p>
+
+<p>
+  <a href="https://omarrez2.github.io/projects/pizza-sales-performance/">
+    <picture>
+      <source media="(max-width: 1011px)" srcset="assets/findings/pizza-card.svg">
+      <img src="assets/findings/pizza.svg" width="100%" alt="Pizza Sales: the single busiest hour is Thursday at 1 pm, with 438 orders. The heatmap shows orders by weekday and hour in 2015: lunch is busiest Monday to Friday, evenings on Friday and Saturday.">
+    </picture>
+  </a>
+</p>
+
+Source: [FinSight](https://github.com/OmarRez2/Power-BI-Finance-Analysis) · [Uber](https://github.com/OmarRez2/Uber) · [Bank Loan](https://github.com/OmarRez2/Bank-Loan) · [Sales Intelligence Hub](https://github.com/OmarRez2/Sales-Intelligence-Hub) · [Pizza Sales](https://github.com/OmarRez2/Pizza-Sales-Project)
+
+These are public sample datasets. The findings describe the data, not results at a real company.
+
+## Skills, and where to check them
 
 <table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://omarrez2.github.io/projects/uber-trips-analytics/"><picture><source media="(prefers-color-scheme: light)" srcset="assets/meridian/case-uber-light.svg" /><img src="assets/meridian/case-uber-dark.svg" width="100%" alt="Uber Trips Analytics: 103,728 trip records across five Power BI pages." /></picture></a>
-<b>Uber Trips Analytics</b>: demand, booking value, vehicle and location patterns, with a reusable SQL Server model.<br />
-<a href="https://omarrez2.github.io/projects/uber-trips-analytics/">Case study</a> · <a href="https://github.com/OmarRez2/Uber">Code</a>
-</td>
-<td width="50%" valign="top">
-<a href="https://omarrez2.github.io/projects/finsight-finance-analysis/"><picture><source media="(prefers-color-scheme: light)" srcset="assets/meridian/case-finsight-light.svg" /><img src="assets/meridian/case-finsight-dark.svg" width="100%" alt="FinSight: a three-page Power BI report and an audited Python notebook." /></picture></a>
-<b>FinSight</b>: transactions, customer segments and payment status. The Python notebook audits the data and documents how its figures differ from the report's.<br />
-<a href="https://omarrez2.github.io/projects/finsight-finance-analysis/">Case study</a> · <a href="https://github.com/OmarRez2/Power-BI-Finance-Analysis">Code</a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://omarrez2.github.io/projects/sales-intelligence-hub/"><picture><source media="(prefers-color-scheme: light)" srcset="assets/meridian/case-sales-light.svg" /><img src="assets/meridian/case-sales-dark.svg" width="100%" alt="Sales Intelligence Hub: a four-page executive Power BI experience." /></picture></a>
-<b>Sales Intelligence Hub</b>: sales, profitability, customers and regions, built with Python, SQL, Excel and Power BI.<br />
-<a href="https://omarrez2.github.io/projects/sales-intelligence-hub/">Case study</a> · <a href="https://github.com/OmarRez2/Sales-Intelligence-Hub">Code</a>
-</td>
-<td width="50%" valign="top">
-<a href="https://omarrez2.github.io/projects/bank-loan-analysis/"><picture><source media="(prefers-color-scheme: light)" srcset="assets/meridian/case-bank-loan-light.svg" /><img src="assets/meridian/case-bank-loan-dark.svg" width="100%" alt="Bank Loan Portfolio: 38,576 loan records across three Power BI pages." /></picture></a>
-<b>Bank Loan Portfolio</b>: applications, funding, repayments and loan quality, backed by T-SQL KPI and period-comparison queries.<br />
-<a href="https://omarrez2.github.io/projects/bank-loan-analysis/">Case study</a> · <a href="https://github.com/OmarRez2/Bank-Loan">Code</a>
-</td>
-</tr>
+  <tr><th colspan="2" align="left">Tool</th><th align="left">See it in</th></tr>
+  <tr>
+    <td width="60"><img src="assets/icons/power-bi.svg" width="32" alt=""></td>
+    <td><b>Power BI</b><br>DAX, Power Query, data modelling</td>
+    <td><a href="https://github.com/OmarRez2/Power-BI-Finance-Analysis">FinSight</a>: 22 measures and year-on-year comparisons. <a href="https://github.com/OmarRez2/Uber">Uber</a>: report and model as text in Git</td>
+  </tr>
+  <tr>
+    <td width="60"><img src="assets/icons/sql-server.svg" width="32" alt=""></td>
+    <td><b>SQL Server</b><br>T-SQL, KPI views, quality checks</td>
+    <td><a href="https://github.com/OmarRez2/Uber">Uber</a>: 17 queries on 103,728 trips. <a href="https://github.com/OmarRez2/Bank-Loan">Bank Loan</a>: charge-offs by grade</td>
+  </tr>
+  <tr>
+    <td width="60"><img src="assets/icons/python.svg" width="32" alt=""></td>
+    <td><b>Python</b><br>pandas, Jupyter</td>
+    <td><a href="https://github.com/OmarRez2/Power-BI-Finance-Analysis">FinSight</a>: 50,069 raw rows cleaned, every decision recorded</td>
+  </tr>
+  <tr>
+    <td width="60"><img src="assets/icons/excel.svg" width="32" alt=""></td>
+    <td><b>Excel</b><br>Exploring and summarising data</td>
+    <td><a href="https://github.com/OmarRez2/Sales-Intelligence-Hub">Sales Intelligence Hub</a>: a six-sheet sales summary</td>
+  </tr>
+  <tr>
+    <td width="60"><img src="assets/icons/typescript.svg" width="32" alt=""></td>
+    <td><b>TypeScript, D3</b><br>With AI pair programming</td>
+    <td><a href="https://github.com/OmarRez2/meridian-intelligence">Meridian</a>: a bilingual web app with a scenario simulator</td>
+  </tr>
+  <tr>
+    <td width="60"><img src="assets/icons/github.svg" width="32" alt=""></td>
+    <td><b>Git, GitHub Actions</b><br>Tests before every deployment</td>
+    <td><a href="https://github.com/OmarRez2/meridian-intelligence/actions">Meridian's workflow</a></td>
+  </tr>
 </table>
 
-Also: **[Pizza Sales Performance](https://omarrez2.github.io/projects/pizza-sales-performance/)** covers 48,620 transaction lines in Power BI and SQL ([code](https://github.com/OmarRez2/Pizza-Sales-Project)). Dashboard figures describe each project's dataset, not claimed business impact.
+**Also worked with, without a public project here:** PostgreSQL, MySQL, Supabase, Tableau, Power Automate, Power BI Service with row-level security, scikit-learn, TensorFlow and LLM evaluation.
 
-## Skills, with the evidence
+**Learning now:** building a data warehouse in SQL Server, step by step, in [SQL-DataWarehouse-Project](https://github.com/OmarRez2/SQL-DataWarehouse-Project).
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/meridian/skills-light.svg" />
-  <img src="assets/meridian/skills-dark.svg" width="100%" alt="Skills with evidence. Strong: Power BI, DAX and Power Query; SQL Server and T-SQL; Excel. Proficient: Python and pandas; data modelling and quality. Working: TypeScript web data apps; testing and delivery. Learning next: dbt, cloud warehouse, orchestration." />
-</picture>
+## Teaching
 
-<details>
-<summary><b>Text version</b></summary>
+I teach data cleaning, SQL and Power BI at eYouth in Cairo. These are my results from the Digital Egypt Cubs Initiative (DECI) 2026:
 
-| Skill | Level | Where it shows |
-|---|---|---|
-| Power BI · DAX · Power Query | Strong | Five BI case studies (PBIX and PBIP); 13-table semantic model in the team project |
-| SQL Server · T-SQL | Strong | KPI and analysis queries in five projects; data models; source reconciliation |
-| Excel | Strong | Cleaning, validation and reporting workbooks in three projects |
-| Python · pandas | Proficient | Analysis notebooks; audited cleaning pipeline; dataset build script |
-| Data modelling & quality | Proficient | Star schemas; benchmark reconciliation; validation rules |
-| TypeScript · web data apps | Working | Meridian and portfolio site, built with AI pair-programming |
-| Testing & delivery | Working | Data tests, Playwright, axe-core and GitHub Actions in Meridian |
-| dbt · cloud warehouse · orchestration | Learning next | Not yet demonstrated |
+<p>
+  <a href="https://omarrez2.github.io/about/#eyouth">
+    <picture>
+      <source media="(max-width: 1011px)" srcset="assets/teaching-narrow.svg">
+      <img src="assets/teaching.svg" width="100%" alt="Teaching at eYouth in DECI 2026: 168 students, 26 sessions, average rating 4.73 out of 5.">
+    </picture>
+  </a>
+</p>
 
-</details>
+[Impact report](https://eyouth-impact-2026.pages.dev/r/Qvo5bHHDEc7wt_v1) · [Certificate of Appreciation](https://omarrez2.github.io/certificates/#eyouth-deci-2026) · [All certificates](https://omarrez2.github.io/certificates/)
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/meridian/activity-light.svg" />
-  <img src="assets/meridian/activity-dark.svg" width="100%" alt="Contribution skyline: public contributions per week over the last 12 months (snapshot)." />
-</picture>
+## Experience and education
 
-## Experience
+- **Marketing Data Analyst**, [Al Farouk Educational Services](https://www.linkedin.com/company/al-faroukedu/), September 2026 to present
+- **Data Analysis Instructor**, eYouth, April 2026 to present
+- **Programming Instructor**, Almentor, October 2023 to August 2025: Python and data science for more than 100 learners
+- **AI Model Trainer**, Alignerr and Outlier, 2023 to 2026
+- **B.Sc. in Computers and Artificial Intelligence**, Benha University, 2019 to 2023
+- **Professional Data Analyst Track**, Digital Egypt Pioneers Initiative (DEPI), 2026
 
-**Marketing Data Analyst · [Al Farouk Educational Services](https://www.linkedin.com/company/al-faroukedu/)** · September 2026–present
-Analyse course-launch campaigns, track CTR and related KPIs, prepare marketing data, and use statistical analysis to give the marketing team recommendations.
+Have a question about a project, or a role to discuss? [Email me](mailto:orezk337@gmail.com) or [message me on LinkedIn](https://www.linkedin.com/in/omar-rezk-70868b211/).
 
-**Data Analysis Instructor · eYouth** · April 2026–present
-Teach data cleaning, exploratory analysis, SQL, Power BI, KPI reporting and dashboard development.
-
-<details>
-<summary><b>Earlier experience and education</b></summary>
-
-- **Programming Instructor · Almentor** · October 2023–August 2025: Python, data science and AI fundamentals through the DECI Initiative.
-- **AI Model Trainer · Alignerr and Outlier** · 2023–2026: evaluating accuracy, reasoning and instruction following; structured quality feedback.
-- **B.Sc. in Computers and Artificial Intelligence** · Benha University.
-- **DEPI Graduation Project:** Professional Data Analyst track, as team lead. [Certificates](https://omarrez2.github.io/certificates/)
-
-</details>
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/meridian/footer-light.svg" />
-  <img src="assets/meridian/footer-dark.svg" width="100%" alt="Good questions deserve clear answers. Open to Data Analyst and BI Developer conversations." />
-</picture>
-
-<sub>Profile art is generated by <code>scripts/generate-meridian-profile.mjs</code>: self-contained SVGs with dark and light variants, whose motion stops under reduced-motion settings.</sub>
+<sub>The charts on this page are drawn by [a script](scripts/build_art.py) from the same checked figures as my portfolio.</sub>
