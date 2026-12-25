@@ -13,10 +13,45 @@ def wording(text):
     return [m.group() for rule in WORDING for m in rule.finditer(text)]
 
 
+def check_art(readme):
+    """Reject broken inline drawings and missing motion alternatives in CI."""
+    import base64
+    import xml.etree.ElementTree as ET
+
+    issues = []
+    if readme.count("<details>") != readme.count("</details>"):
+        issues.append("Unclosed project gallery")
+    for alt in re.findall(r"!\[([^\]]*)\]\(", readme):
+        if not alt.strip():
+            issues.append("Missing gallery description")
+    for path in (ROOT / "assets/edition").glob("*.svg"):
+        svg = path.read_text(encoding="utf-8")
+        root = ET.fromstring(svg)
+        if not root.findtext("{*}title") or path.stat().st_size > 150 * 1024:
+            issues.append(f"{path.name}: missing title or over 150 KiB")
+        ids = [node.attrib["id"] for node in root.iter() if "id" in node.attrib]
+        if len(ids) != len(set(ids)):
+            issues.append(f"{path.name}: duplicate ids")
+        for node in root.iter():
+            ref = node.get("href", "")
+            if ref.startswith("data:image/webp;base64,"):
+                data = base64.b64decode(ref.split(",", 1)[1], validate=True)
+                if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+                    issues.append(f"{path.name}: invalid screenshot")
+            elif ref and (not ref.startswith("#") or ref[1:] not in ids):
+                issues.append(f"{path.name}: unexpected image or glyph reference")
+        if "@keyframes" in svg:
+            still = path.with_name(path.stem + "-still.svg")
+            if still.name not in readme or not still.exists() or "@keyframes" in still.read_text(encoding="utf-8"):
+                issues.append(f"{path.name}: provide a still version")
+    return issues
+
+
 def main():
     problems = []
     tracked = set(subprocess.run(["git", "-C", str(ROOT), "ls-files"], capture_output=True, text=True, check=True).stdout.splitlines())
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    problems.extend(check_art(readme))
     links = re.findall(r'(?:src|srcset|href)="([^"]+)"|\]\(([^)\s]+)\)', readme)
     for target in {a or b for a, b in links}:
         if not re.match(r"https?:|mailto:|#", target) and target not in tracked:
