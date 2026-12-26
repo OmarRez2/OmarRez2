@@ -4,18 +4,20 @@
       <source media="(max-width: 940px) and (prefers-reduced-motion: reduce)" srcset="assets/edition/cover-mobile-still.svg">
       <source media="(prefers-reduced-motion: reduce)" srcset="assets/edition/cover-still.svg">
       <source media="(max-width: 940px)" srcset="assets/edition/cover-mobile.svg">
-      <img src="assets/edition/cover.svg" width="100%" alt="Omar Rezk in a suit in Cairo, Egypt. Data Analyst and Power BI Developer. The line traces Wide World Importers monthly net revenue from January 2013 to May 2016. Open my portfolio.">
+      <img src="assets/edition/cover.svg" width="100%" alt="Omar Rezk in a suit in Cairo, Egypt. Data Engineering, Data Analytics and Business Intelligence. My workflow from extraction and validation to reporting. Open my portfolio.">
     </picture>
   </a>
 </p>
 
-**I build Power BI reports and teach people how to question them.** I analyse course launches at Al Farouk Educational Services and teach data analysis at eYouth in Cairo.
+**I build data pipelines and teach people how to check the numbers they deliver.** I’m a data analyst, BI analyst, Power BI developer and data analytics instructor based in Cairo.
 
 [**Portfolio**](https://omarrez2.github.io/) · [Download CV](https://omarrez2.github.io/documents/Omar-Mahmoud-Sophy-Rezk-CV.pdf) · [Email](mailto:orezk337@gmail.com) · [LinkedIn](https://www.linkedin.com/in/omar-rezk-70868b211/)
 
 ## Skills in practice
 
-When I review a campaign, I use SQL to prepare the data and compare click-through rates across launches. In the classroom, I turn that same calculation into a question for students. *What are we counting, and what are we dividing by?*
+- **Data engineering.** I build Python ETL pipelines, manage PostgreSQL databases in Supabase and integrate SQL Server warehouses with reporting models.
+- **Data analytics.** I trace discrepancies back to source files, check which periods are comparable and explain what changed.
+- **Business intelligence.** I use Power Query and DAX to build Power BI dashboards and automate recurring management reports with Python.
 
 <p align="center">
   <a href="https://github.com/OmarRez2/Power-BI-Finance-Analysis"><picture><source media="(max-width: 355px)" srcset="assets/edition/power-bi-compact.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/edition/power-bi-still.svg"><img src="assets/edition/power-bi.svg" alt="Power BI, DAX and Power Query in FinSight"></picture></a>
@@ -227,6 +229,12 @@ I also built [my portfolio](https://github.com/OmarRez2/OmarRez2.github.io) with
 **Learning in progress** · I'm following Data With Baraa’s [SQL Server warehouse course project](https://github.com/OmarRez2/SQL-DataWarehouse-Project). I've created the database and its Bronze, Silver and Gold schemas.
 
 ## My path
+
+**Marketing Data Analyst · Al Farouk Educational Services**
+
+I manage the marketing database in Supabase (PostgreSQL), including SQL tables and views. My Python ETL pipeline cleans, combines and validates campaign exports before loading them. I built an interactive dashboard in Arabic and English for managers.
+
+I analyse course launches, automate checks for weekly and monthly management reports, and prepare management presentations with recommendations for upcoming campaigns.
 
 <p>
   <a href="https://omarrez2.github.io/about/#experience">
