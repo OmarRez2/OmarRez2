@@ -4,10 +4,10 @@ Every charted value comes from scripts/chart-data.json, which verify-claims.py i
 repository computes from the public source files. Text is drawn as Mona Sans outlines (SIL Open
 Font License), so it looks the same on every device.
 
-    pip install fonttools brotli
+    pip install fonttools brotli Pillow
     python scripts/build_art.py MonaSans-variable.woff2 [output folder]
 """
-import base64, json, random, sys
+import base64, json, sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -151,41 +151,6 @@ class Art:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" viewBox="0 0 {self.w} {self.h}" role="img"><title>{escape(self.title)}</title>{style}<defs>{"".join(glyphs)}</defs>{"".join(self.body)}</svg>\n', encoding="utf-8", newline="\n")
         print(f"{path.name:34} {self.w}x{self.h}  {path.stat().st_size / 1024:5.1f} KB")
-
-
-# Plays once. A README image cannot see the reader's reduced-motion setting, so there is a still copy too.
-MOTION = """.p{animation:settle 1.2s cubic-bezier(.2,.8,.2,1) backwards}
-.s{animation:grow .5s ease-out 1.5s backwards;transform-box:fill-box;transform-origin:50% 100%}
-.k{animation:show .6s ease-out 2s backwards}
-@keyframes settle{from{transform:translate(var(--x),var(--y))}}
-@keyframes grow{from{transform:scaleY(0)}}
-@keyframes show{from{opacity:0}}"""
-
-
-def hero(name, w, h, pad, rows, y0, height, small):
-    """41 months of revenue start scattered and settle into order: data made clear."""
-    art = Art(w, h, "Omar Rezk. Data Analyst, BI Analyst and Power BI Developer. Data made clear. Decisions made better.", MOTION)
-    months = DATA["wwiMonthly"]
-    peak = max(range(len(months)), key=lambda i: months[i]["net"])
-    step, scale, dice = (w - 2 * pad) / (len(months) - 1), height / months[peak]["net"], random.Random(41)
-    r = min(4, step * .26)
-    for i, month in enumerate(months):
-        x, y = pad + i * step, y0 - month["net"] * scale
-        dx, dy = dice.uniform(pad - x, w - pad - x) * .45, dice.uniform(-y * .72, y0 - y)
-        art.add(f'<path class="s" d="M{n(x)} {y0}V{n(y + r)}" stroke="{LINE}" stroke-width="1.6"/>')
-        art.add(f'<circle class="p" cx="{n(x)}" cy="{n(y)}" r="{n(r)}" fill="{STEEL}" style="--x:{dx:.0f}px;--y:{dy:.0f}px;animation-delay:{i * 12}ms"/>')
-        if i == peak:
-            art.add(f'<g class="k"><path d="M{n(x)} {y0}V{n(y)}" stroke="{ACCENT}" stroke-width="2.4"/><circle cx="{n(x)}" cy="{n(y)}" r="{n(r * 1.7)}" fill="{ACCENT}" stroke="{STUDIO}" stroke-width="2"/></g>')
-            art.text(min(x, w - pad - 80), y - r * 1.7 - 9, f"July 2015: ${month['net'] / 1e6:.2f}M", "value", small + 1, TEXT, "middle", "k")
-        if month["month"].endswith("-01"):
-            art.text(x, y0 + small * 1.55, month["month"][:4], "data", small, MUTED)
-    art.rule(pad, y0 + .5, w - pad)
-    for y, style, size, fill, text in rows:
-        art.text(pad - (size * .04 if style == "name" else 0), y, text, style, size, fill)
-    art.lines(pad, y0 + small * 3.1, "Monthly net revenue at Wide World Importers, January 2013 to May 2016", w - 2 * pad, "data", small, 1.35, MUTED)
-    art.save(name)
-    art.css = ""
-    art.save(f"{name}-still")
 
 
 def losses(art, x, y, w, h, wide):
@@ -416,8 +381,10 @@ def views():
 
 
 if __name__ == "__main__":
-    hero("hero", 846, 446, 40, [(118, "name", 98, TEXT, "Omar Rezk"), (158, "body", 19, MUTED, "Data Analyst, BI Analyst and Power BI Developer in Cairo"), (201, "finding", 28, TEXT, "Data made clear. Decisions made better.")], 376, 118, 15)
-    hero("hero-narrow", 400, 510, 24, [(76, "name", 60, TEXT, "Omar Rezk"), (113, "body", 19, MUTED, "Data Analyst, BI Analyst and"), (139, "body", 19, MUTED, "Power BI Developer in Cairo"), (186, "finding", 27, TEXT, "Data made clear."), (219, "finding", 27, TEXT, "Decisions made better.")], 424, 118, 15)
+    # Keep the original public URLs on the same design as the README.
+    from edition import cover
+    for small in (False, True):
+        cover(small, legacy=True)
     findings()
     flow()
     teaching()

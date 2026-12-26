@@ -64,9 +64,32 @@ MOTION = """@media (prefers-reduced-motion:no-preference){
 @keyframes pin{0%{transform:scale(.3);opacity:0}65%{transform:scale(1.3)}100%{transform:scale(1);opacity:1}}}"""
 
 
-def cover(small):
-    w, h = (400, 360) if small else (846, 320)
-    a = plate(w, h, "Omar Rezk in Cairo. Monthly WWI net revenue, January 2013 to May 2016.", "#101d34", MOTION)
+def pipeline(a, x, y, step):
+    """An isometric flow diagram. The stages describe work, with no plotted data."""
+    a.add(f'<g transform="translate({x} {y})">'
+          f'<path d="M0 0H{4*step}" stroke="#536e91" stroke-width="4"/>'
+          f'<path class="trace" pathLength="1" d="M0 0H{4*step}" stroke="{GOLD}" stroke-width="2"/>')
+    icons = [
+        'M-9 -7H9M-9 -1H5M-9 5H8',
+        'M-5 -7L-12 0L-5 7M5 -7L12 0L5 7M2 -10L-2 10',
+        'M-10 0L-3 7L11 -7',
+        'M-10 -6C-10 -12 10 -12 10 -6S-10 0 -10 -6V6C-10 12 10 12 10 6V-6M-10 0C-10 6 10 6 10 0',
+        'M-10 -9H10V9H-10ZM-10 -3H10M-3 -3V9',
+    ]
+    for i, label in enumerate(("Extract", "Transform", "Validate", "Load", "Report")):
+        top, side, stroke = (GOLD, "#b46c16", INK) if i == 2 else ("#254574", "#142a4d", "#d1eaff")
+        a.add(f'<g transform="translate({i*step} 0)">'
+              f'<path d="M-23 -13L0 -24L23 -13V12L0 23L-23 12Z" fill="{side}" stroke="{stroke}"/>'
+              f'<path d="M-23 -13L0 -24L23 -13V6L0 17L-23 6Z" fill="{top}"/>'
+              f'<path d="{icons[i]}" transform="translate(0 -3)" fill="none" stroke="{stroke}" '
+              'stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>')
+        a.text(i*step, 46, label, "strong", 15, PAPER, "middle")
+    a.add("</g>")
+
+
+def cover(small, legacy=False):
+    w, h = (400, 395) if small else (846, 344)
+    a = plate(w, h, "Omar Rezk. Data Engineering, Data Analytics and Business Intelligence. Extract, transform, validate, load and report.", "#101d34", MOTION)
     # The same square suit portrait as the portfolio. Fade only the backdrop.
     px, py, side = (146, -8, 304) if small else (406, -23, 452)
     screen(a, "portrait", px, py, side, 0, 2)
@@ -76,35 +99,33 @@ def cover(small):
     if small:
         a.add('<linearGradient id="base" x2="0" y2="1"><stop stop-color="#101d34" stop-opacity="0"/>'
               '<stop offset="1" stop-color="#101d34"/></linearGradient>'
-              '<rect y="210" width="400" height="46" fill="url(#base)"/><rect y="256" width="400" height="104" fill="#101d34"/>')
+              '<rect y="210" width="400" height="46" fill="url(#base)"/><rect y="256" width="400" height="139" fill="#101d34"/>')
+        a.add('<linearGradient id="edge"><stop stop-color="#101d34"/>'
+              '<stop offset="1" stop-color="#101d34" stop-opacity="0"/></linearGradient>'
+              '<rect x="146" y="155" width="100" height="98" fill="url(#edge)"/>')
     x = 22 if small else 38
     compass(a, x + 10, 37 if small else 45, 13, GOLD)
     a.text(x+33, 42 if small else 50, "Cairo, Egypt", "strong", 16, PAPER)
     if small:
         a.text(x-2, 99, "Omar", "name", 53, PAPER)
         a.text(x-2, 148, "Rezk", "name", 53, PAPER)
-        a.text(x, 185, "Data Analyst", "strong", 18, PAPER)
-        a.text(x, 210, "Power BI Developer", "strong", 16.5, PAPER)
+        a.text(x, 189, "Data Engineering", "strong", 21, GOLD)
+        a.text(x, 218, "Data Analytics", "strong", 18, PAPER)
+        a.text(x, 243, "Business Intelligence", "strong", 18, PAPER)
+        pipeline(a, 41, 319, 79)
     else:
-        a.text(x-3, 132, "Omar Rezk", "name", 72, PAPER)
-        a.text(x, 175, "Data Analyst  /  Power BI Developer", "strong", 22, PAPER)
-    series = DATA["wwiMonthly"]
-    values = [p["net"] for p in series]
-    top, height = (263, 43) if small else (207, 47)
-    points = [(x + i*(350 if small else 377)/(len(values)-1),
-               top + height*(max(values)-v)/(max(values)-min(values))) for i, v in enumerate(values)]
-    line = "M" + "L".join(f"{n(px)} {n(py)}" for px, py in points)
-    for y in (top, top+height):
-        a.rule(x, y, points[-1][0], "#60738b", "1 5")
-    a.add(f'<path d="{line}" stroke="#8098af" stroke-width="1.4" fill="none"/>'
-          f'<path class="trace" d="{line}" pathLength="1" stroke="{GOLD}" stroke-width="2.7" stroke-linejoin="round" fill="none"/>')
-    px, py = points[values.index(max(values))]
-    a.add(f'<circle class="peak" cx="{n(px)}" cy="{n(py)}" r="5" fill="{GOLD}" stroke="#142037" stroke-width="2"/>')
-    a.text(x, top+height+30, "WWI monthly net revenue   /   Jan 2013 – May 2016", "data", 15.5, "#d3e2f2")
-    name = "cover" + ("-mobile" if small else "")
-    finish(a, name)
-    a.css = ""
-    a.save("edition/" + name + "-still")
+        a.text(x-3, 125, "Omar Rezk", "name", 70, PAPER)
+        a.text(x, 173, "Data Engineering", "title", 32, GOLD)
+        a.text(x, 207, "Data Analytics  /  Business Intelligence", "strong", 22, PAPER)
+        pipeline(a, x+32, 273, 94)
+    if legacy:
+        name = "hero-narrow" if small else "hero"
+        a.add("</g>")
+        a.save(name)
+        a.css = ""
+        a.save(name + "-still")
+    else:
+        still_pair(a, "cover", small)
 
 
 def tools():

@@ -52,6 +52,28 @@ def main():
     tracked = set(subprocess.run(["git", "-C", str(ROOT), "ls-files"], capture_output=True, text=True, check=True).stdout.splitlines())
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     problems.extend(check_art(readme))
+    # The banner and introduction should still work after any project is retired.
+    import xml.etree.ElementTree as ET
+    identity = {"introduction": re.sub(r'width="100%"', "", readme.split("[**Portfolio**]", 1)[0])}
+    for base in ("hero", "hero-narrow", "edition/cover", "edition/cover-mobile"):
+        for suffix in ("", "-still"):
+            path = ROOT / "assets" / (base + suffix + ".svg")
+            identity[path.name] = ET.parse(path).findtext("{*}title") or ""
+    for label, copy in identity.items():
+        if any(field not in copy for field in ("Data Engineering", "Data Analytics", "Business Intelligence")):
+            problems.append(f"{label}: missing career disciplines")
+        if re.search(r"WWI|Wide World Importers|Meridian|FinSight|Al Farouk|revenue|[%$]", copy, re.I):
+            problems.append(f"{label}: move project or employer details to their section")
+    import ast
+    tree = ast.parse((ROOT / "scripts/edition.py").read_text(encoding="utf8"))
+    for component in tree.body:
+        if isinstance(component, ast.FunctionDef) and component.name in {"cover", "pipeline"}:
+            if any(isinstance(node, ast.Name) and node.id == "DATA" for node in ast.walk(component)):
+                problems.append(f"{component.name} must be independent of chart data")
+    for old, current in (("hero", "cover"), ("hero-narrow", "cover-mobile")):
+        for suffix in (".svg", "-still.svg"):
+            if (ROOT / "assets" / (old + suffix)).read_bytes() != (ROOT / "assets/edition" / (current + suffix)).read_bytes():
+                problems.append(f"Rebuild both versions of {current}{suffix}")
     links = re.findall(r'(?:src|srcset|href)="([^"]+)"|\]\(([^)\s]+)\)', readme)
     for target in {a or b for a, b in links}:
         if not re.match(r"https?:|mailto:|#", target) and target not in tracked:
